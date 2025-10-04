@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard Cerah</title>
+  <style>
+    /* Background animasi */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #fbc2eb, #a18cd1);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Loading screen */
+    #loading-screen {
+      text-align: center;
+      position: absolute;
+      width: 100%;
+      top: 40%;
+    }
+
+    .ios-spinner {
+      width: 50px;
+      height: 50px;
+      position: relative;
+      margin: 0 auto 20px;
+    }
+
+    .ios-spinner div {
+      transform-origin: 25px 25px;
+      animation: ios-spin 1.2s linear infinite;
+    }
+
+    .ios-spinner div:after {
+      content: " ";
+      display: block;
+      position: absolute;
+      top: 2px;
+      left: 23px;
+      width: 4px;
+      height: 10px;
+      border-radius: 20%;
+      background: #fff;
+    }
+
+    .ios-spinner div:nth-child(n) {
+      transform: rotate(calc(30deg * var(--i)));
+      animation-delay: calc(-0.1s * var(--i));
+    }
+
+    @keyframes ios-spin {
+      0% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    .loading-text {
+      font-size: 1.2em;
+      font-weight: 500;
+      color: #fff;
+    }
+
+    .dots::after {
+      content: '';
+      animation: dots 1s infinite steps(4);
+    }
+
+    @keyframes dots {
+      0% { content: ''; }
+      25% { content: '.'; }
+      50% { content: '..'; }
+      75% { content: '...'; }
+      100% { content: ''; }
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* Welcome */
+    #welcome-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      background: transparent;
+    }
+
+    #welcome-text {
+      font-size: 6vw;
+      font-weight: bold;
+      color: #eee;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    #welcome-container.fade-out {
+      animation: fadeOutUp 1s forwards;
+    }
+
+    @keyframes fadeOutUp {
+      to {
+        opacity: 0;
+        transform: translateY(-100px);
+        pointer-events: none;
+      }
+    }
+
+    /* Main Content */
+    #main-content {
+      position: absolute;
+      top: 45%; /* Turunkan sedikit */
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      color: white;
+    }
+
+    .after-welcome {
+      margin-top: 30px;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+
+    .after-welcome.visible {
+      opacity: 1;
+    }
+
+    .logo-title {
+      margin-bottom: 10px;
+      font-size: 1.7em;
+      font-weight: bold;
+      color: #fff;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+    }
+
+    .logo {
+      margin: 0 auto 30px;
+      width: 80px;
+      height: 80px;
+    }
+
+    .logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .menu {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .menu a {
+      text-decoration: none;
+      width: 100%;
+      max-width: 300px;
+    }
+
+  .menu button {
+  width: 100%;
+  padding: 1em;
+  font-size: 1em;
+  font-weight: 700;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  box-shadow: 0 4px 10px rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+.menu button:hover,
+.menu button:focus {
+  background: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.6);
+  color: #222;
+  border-color: #fff;
+  transform: scale(1.05);
+  outline: none;
+}
+
+.menu button:active {
+  transform: scale(0.95);
+  box-shadow: 0 3px 8px rgba(255, 255, 255, 0.3);
+  color: #444;
+}
+
+
+
+    .menu button:nth-child(1) { animation-delay: 0.3s; }
+    .menu button:nth-child(2) { animation-delay: 0.5s; }
+    .menu button:nth-child(3) { animation-delay: 0.7s; }
+    .menu button:nth-child(4) { animation-delay: 0.9s; }
+    .menu button:nth-child(5) { animation-delay: 1.1s; }
+    .menu button:nth-child(6) { animation-delay: 1.3s; }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 600px) {
+      #welcome-text {
+        font-size: 9vw;
+      }
+
+      .menu button {
+        font-size: 1em;
+        padding: 0.8em;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loading -->
+  <div id="loading-screen">
+    <div class="ios-spinner">
+      <div style="--i:0"></div><div style="--i:1"></div><div style="--i:2"></div>
+      <div style="--i:3"></div><div style="--i:4"></div><div style="--i:5"></div>
+      <div style="--i:6"></div><div style="--i:7"></div><div style="--i:8"></div>
+      <div style="--i:9"></div><div style="--i:10"></div><div style="--i:11"></div>
+    </div>
+    <p class="loading-text">Loading<span class="dots"></span></p>
+  </div>
+
+  <!-- Welcome Center -->
+  <div id="welcome-container" class="hidden">
+    <h1 id="welcome-text"></h1>
+  </div>
+
+  <!-- Main Content -->
+  <div id="main-content" class="hidden">
+    <div class="after-welcome" id="after-welcome">
+      <div class="logo-title">Official Luca's</div>
+      <div class="logo">
+        <img src="logo.png" alt="Logo Luca's" />
+      </div>
+      <div class="menu">
+        <a href="channel-utama.html"><button>Channel Utama</button></a>
+        <a href="channel-rate.html"><button>Channel Rate</button></a>
+        <a href="bot-free.html"><button>Bot Free</button></a>
+        <a href="bot-berbayar.html"><button>Bot Berbayar</button></a>
+        <a href="admin.html"><button>Admin</button></a>
+        <a href="dashboard-admin.html"><button>Dashboard Admin</button></a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    setTimeout(() => {
+      document.getElementById("loading-screen").style.display = "none";
+      document.getElementById("welcome-container").classList.remove("hidden");
+      startWelcomeAnimation();
+    }, 3000);
+
+    function startWelcomeAnimation() {
+      const welcomeText = "Selamat Datang";
+      const welcomeEl = document.getElementById("welcome-text");
+      const afterWelcome = document.getElementById("after-welcome");
+      const welcomeContainer = document.getElementById("welcome-container");
+      const mainContent = document.getElementById("main-content");
+      let index = 0;
+
+      const typeInterval = setInterval(() => {
+        if (index < welcomeText.length) {
+          welcomeEl.textContent += welcomeText.charAt(index);
+          index++;
+        } else {
+          clearInterval(typeInterval);
+          setTimeout(() => {
+            welcomeContainer.classList.add("fade-out");
+
+            setTimeout(() => {
+              mainContent.classList.remove("hidden");
+              afterWelcome.classList.add("visible");
+            }, 1000);
+          }, 800);
+        }
+      }, 100);
+    }
+  </script>
+</body>
+</html>

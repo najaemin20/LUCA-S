@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard Admin</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #fbc2eb, #a18cd1);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: white;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    header {
+      width: 100%;
+      padding: 1em 2em;
+      background: rgba(0, 0, 0, 0.3);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    header h1 {
+      margin: 0;
+      font-weight: 700;
+      font-size: 1.8em;
+      user-select: none;
+    }
+
+    button#logout-btn {
+      background: transparent;
+      border: 2px solid white;
+      padding: 0.5em 1em;
+      border-radius: 10px;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button#logout-btn:hover {
+      background: white;
+      color: #222;
+    }
+
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 900px;
+      padding: 2em;
+      box-sizing: border-box;
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+      gap: 1.5em;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 1.5em;
+      border-radius: 15px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      backdrop-filter: blur(10px);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .card a {
+      color: white;
+      font-weight: 700;
+      font-size: 1.2em;
+      text-decoration: none;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Dashboard Admin</h1>
+    <button id="logout-btn">Logout</button>
+  </header>
+
+  <main id="links-container">
+    <!-- Link ke halaman webmu akan muncul di sini -->
+  </main>
+
+  <script>
+    // Cek login session, kalau tidak ada redirect ke login
+    if(sessionStorage.getItem("adminLoggedIn") !== "true") {
+      window.location.href = "admin-login.html";
+    }
+
+    const links = [
+      { name: "Channel Utama", url: "channel-utama.html" },
+      { name: "Channel Rate", url: "channel-rate.html" },
+      { name: "Bot Free", url: "bot-free.html" },
+      { name: "Bot Berbayar", url: "bot-berbayar.html" },
+      { name: "Admin", url: "admin.html" },
+      { name: "Dashboard Admin", url: "dashboard-admin.html" },
+      { name: "Home", url: "index.html" },  // Misal homepage
+    ];
+
+    const container = document.getElementById("links-container");
+    links.forEach(link => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `<a href="${link.url}">${link.name}</a>`;
+      container.appendChild(card);
+    });
+
+    // Logout button
+    document.getElementById("logout-btn").addEventListener("click", () => {
+      sessionStorage.removeItem("adminLoggedIn");
+      window.location.href = "admin-login.html";
+    });
+  </script>
+</body>
+</html>
